@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Cost Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Car Dashboard</h1>
+            <p class="subtitle">Track your vehicle's ownership costs and fuel efficiency</p>
+        </header>
+
+        <main>
+            <section class="vehicles-section">
+                <h2>My Vehicles</h2>
+                <div class="section-header">
+                    <button type="button" class="btn-secondary" id="addVehicleBtn">+ Add Vehicle</button>
+                </div>
+                <div id="vehiclesList" class="vehicles-list"></div>
+            </section>
+
+            <section class="input-section" id="inputSection">
+                <h2>Vehicle Information</h2>
+                <form id="vehicleForm">
+                    <div class="form-group">
+                        <label for="vehicleSelect">Select Vehicle</label>
+                        <select id="vehicleSelect">
+                            <option value="">Create New Vehicle</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleName">Vehicle Name/Model</label>
+                        <input type="text" id="vehicleName" placeholder="e.g., Honda Civic 2020" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mpg">Fuel Efficiency (MPG)</label>
+                            <input type="number" id="mpg" placeholder="e.g., 30" min="1" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weeklyMiles">Weekly Miles Driven</label>
+                            <input type="number" id="weeklyMiles" placeholder="e.g., 200" min="0" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="cost-inputs-section">
+                        <h3>Additional Monthly Costs</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="insurance">Insurance ($/month)</label>
+                                <input type="number" id="insurance" placeholder="e.g., 150" min="0" step="0.01" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="maintenance">Maintenance ($/month)</label>
+                                <input type="number" id="maintenance" placeholder="e.g., 50" min="0" step="0.01" value="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="registration">Registration ($/year)</label>
+                                <input type="number" id="registration" placeholder="e.g., 300" min="0" step="0.01" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="depreciation">Depreciation ($/year)</label>
+                                <input type="number" id="depreciation" placeholder="e.g., 2000" min="0" step="0.01" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleClass">Vehicle Class (for comparison)</label>
+                        <select id="vehicleClass" required>
+                            <option value="average">Overall Average</option>
+                            <option value="compact">Compact Car</option>
+                            <option value="midsize">Midsize Car</option>
+                            <option value="fullsize">Full-Size Car</option>
+                            <option value="suv">SUV</option>
+                            <option value="truck">Pickup Truck</option>
+                            <option value="hybrid">Hybrid Vehicle</option>
+                            <option value="electric">Electric Vehicle</option>
+                        </select>
+                        <small style="color: var(--text-secondary); font-size: 0.85rem;">Used to compare your MPG against similar vehicles</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code (for local gas prices)</label>
+                            <input type="text" id="zipCode" placeholder="e.g., 90210" pattern="[0-9]{5}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="manualGasPrice">Manual Gas Price (optional)</label>
+                            <input type="number" id="manualGasPrice" placeholder="e.g., 3.50" min="0" step="0.01">
+                            <small style="color: var(--text-secondary); font-size: 0.85rem;">Leave empty to use estimated price</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calculate Costs</button>
+                </form>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Monthly Cost Breakdown</h2>
+                    <button type="button" class="btn-secondary" id="exportBtn">Export Data</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Monthly Fuel Cost</div>
+                        <div class="stat-value" id="monthlyFuelCost">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Monthly Cost</div>
+                        <div class="stat-value" id="totalMonthlyCost">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Monthly Miles</div>
+                        <div class="stat-value" id="monthlyMiles">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Local Gas Price</div>
+                        <div class="stat-value" id="gasPrice">$0.00/gal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Your MPG</div>
+                        <div class="stat-value" id="yourMPG">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Annual TCO</div>
+                        <div class="stat-value" id="annualTCO">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="cost-breakdown-section">
+                    <h3>Cost Breakdown</h3>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="costBreakdownChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="comparison-section">
+                    <h3>MPG Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="mpgChart"></canvas>
+                    </div>
+                    <div class="comparison-info" id="comparisonInfo"></div>
+                </div>
+
+                <div class="trends-section">
+                    <h3>Cost Trends Over Time</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Historical Data</h3>
+                    <div id="historyList" class="history-list"></div>
+                    <button type="button" class="btn-secondary" id="clearHistory">Clear History</button>
+                </div>
+            </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000;
+    --primary-light: #333333;
+    --accent-color: #0066ff;
+    --accent-hover: #0052cc;
+    --success-color: #00c853;
+    --danger-color: #ff3b30;
+    --bg-color: #fafafa;
+    --card-bg: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b6b;
+    --border-color: #e5e5e5;
+    --border-light: #f0f0f0;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-color);
+    min-height: 100vh;
+    padding: 0;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+header {
+    text-align: left;
+    color: var(--text-primary);
+    margin-bottom: 60px;
+    padding: 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+main {
+    background: var(--card-bg);
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+section {
+    padding: 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-header h2,
+.section-header h3 {
+    margin-bottom: 0;
+}
+
+.vehicles-section h2 {
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.vehicles-section {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vehicles-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.vehicle-card {
+    background: var(--bg-color);
+    padding: 16px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.vehicle-card:hover {
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+}
+
+.vehicle-card.active {
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+}
+
+.vehicle-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 8px;
+}
+
+.vehicle-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.vehicle-delete {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 0;
+    padding: 4px 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+    line-height: 1;
+}
+
+.vehicle-delete:hover {
+    opacity: 1;
+    color: var(--danger-color);
+}
+
+.vehicle-details {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.input-section {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Form styling */
+
+.cost-inputs-section {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-color);
+}
+
+.cost-inputs-section h3 {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.input-section h2,
+.results-section h2,
+.results-section h3 {
+    margin-bottom: 24px;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+    background: var(--card-bg);
+    font-family: 'Manrope', sans-serif;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+}
+
+select {
+    cursor: pointer;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 24px;
+    border: 1px solid var(--text-primary);
+    border-radius: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    font-family: 'Manrope', sans-serif;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-color);
+    border-color: var(--text-primary);
+}
+
+.results-section {
+    background: var(--card-bg);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    transition: border-color 0.15s;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: -0.02em;
+}
+
+.cost-breakdown-section,
+.comparison-section,
+.trends-section {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 0;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.cost-breakdown-section h3,
+.comparison-section h3,
+.trends-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+.comparison-info {
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--bg-color);
+    border-radius: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border-left: 2px solid var(--border-color);
+}
+
+.comparison-info.above-average {
+    border-left-color: var(--success-color);
+}
+
+.comparison-info.below-average {
+    border-left-color: var(--danger-color);
+}
+
+.history-section {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+}
+
+.history-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+}
+
+.history-list {
+    margin-bottom: 20px;
+}
+
+.history-item {
+    padding: 16px;
+    background: var(--bg-color);
+    border-radius: 0;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 2px solid var(--border-color);
+    transition: border-color 0.15s;
+}
+
+.history-item:hover {
+    border-left-color: var(--accent-color);
+}
+
+.history-item-info {
+    flex: 1;
+}
+
+.history-item-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.history-item-details {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 16px;
+    }
+
+    section {
+        padding: 24px 16px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicles-list {
+        grid-template-columns: 1fr;
+    }
+}
