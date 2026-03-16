@@ -84,17 +84,8 @@ This project was a good learning experience. I started with just basic fuel cost
 ## Future Enhancements (Maybe)
 
 Some ideas I've thought about but haven't implemented yet:
-- Backend API with database for multi-user support (would be cool but probably overkill)
 - User authentication
 - More advanced analytics and projections
-
-## Browser Support
-
-Works in all modern browsers. Needs:
-- ES6+ JavaScript support
-- Local Storage API
-- CSS Grid
-- Fetch API
 
 ## License
 
